@@ -434,7 +434,7 @@ with right:
     # (Removed "Outputs" heading as per your earlier request)
 
     # Title above figure
-    st.markdown("<div class='sec-h' style='margin-top:2px;'> Example infill configuration</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sec-h' style='margin-top:2px;'> Example infill configurations</div>", unsafe_allow_html=True)
 
     # Banner image
     banner_path = ART_DIR / "assets" / "images" / "frame_banner.png"
@@ -513,7 +513,7 @@ with right:
             x2, y2 = extend_to_axis_end(x_mm, y_kN, axis_end)
             curves.append((sc_name, color, ls, x2, y2))
 
-        st.markdown("<div class='sec-h'>F–D plot (scenarios)</div>", unsafe_allow_html=True)
+        st.markdown("<div class='sec-h'>Pushover curves</div>", unsafe_allow_html=True)
 
         fig, ax = plt.subplots(figsize=(3.0, 2.5), dpi=170)
 
