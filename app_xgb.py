@@ -260,13 +260,13 @@ def nice_input_label_html(key: str) -> str:
 def scenario_row(base_row, kind: str):
     r = dict(base_row)
     infill_keys = ["FM", "TM", "IP", "IP_GS"]
-    if kind == "Input":
+    if kind == "Output":
         return r
     if kind == "Bare frame":
         for k in infill_keys:
             r[k] = 0.0
         return r
-    if kind == "Fully Infilled":
+    if kind == "Fully infilled":
         r["IP"] = 100.0
         r["IP_GS"] = 100.0
         return r
@@ -378,7 +378,7 @@ def extend_to_axis_end(x_mm, y_kN, axis_end_mm):
 # PAGE
 # ============================================================
 st.markdown(
-    "<div class='app-title'>Pushover Curve predictor for multi-story masonry infilled reinforced concrete frames (XGB)</div>",
+    "<div class='app-title'>Pushover curve parameters for masonry-infilled reinforced concrete frames</div>",
     unsafe_allow_html=True,
 )
 
@@ -393,8 +393,8 @@ BW_OPTIONS = [4000, 6000]
 BN_OPTIONS = list(range(1, 9))
 FM_OPTIONS = [3, 6, 9, 15]
 TM_OPTIONS = [115, 230]
-IP_OPTIONS = list(range(1, 101))
-IPGS_OPTIONS = list(range(1, 101))
+IP_OPTIONS = list(range(0, 101))
+IPGS_OPTIONS = list(range(0, 101))
 FCK_OPTIONS = [30, 40]
 
 with left:
@@ -419,9 +419,9 @@ with left:
             elif name == "TM":
                 inputs[name] = float(st.selectbox(" ", TM_OPTIONS, index=1, label_visibility="collapsed", key=wkey))
             elif name == "IP":
-                inputs[name] = float(st.selectbox(" ", IP_OPTIONS, index=24, label_visibility="collapsed", key=wkey))
+                inputs[name] = float(st.selectbox(" ", IP_OPTIONS, index=25, label_visibility="collapsed", key=wkey))
             elif name == "IP_GS":
-                inputs[name] = float(st.selectbox(" ", IPGS_OPTIONS, index=24, label_visibility="collapsed", key=wkey))
+                inputs[name] = float(st.selectbox(" ", IPGS_OPTIONS, index=25, label_visibility="collapsed", key=wkey))
             elif name == "FCK":
                 inputs[name] = float(st.selectbox(" ", FCK_OPTIONS, index=0, label_visibility="collapsed", key=wkey))
             else:
@@ -434,7 +434,7 @@ with right:
     # (Removed "Outputs" heading as per your earlier request)
 
     # Title above figure
-    st.markdown("<div class='sec-h' style='margin-top:2px;'>Infill configuration</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sec-h' style='margin-top:2px;'> Example infill configuration</div>", unsafe_allow_html=True)
 
     # Banner image
     banner_path = ART_DIR / "assets" / "images" / "frame_banner.png"
@@ -469,7 +469,7 @@ with right:
             )
 
     st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)  # increase/decrease 12px
-    run = st.button("Predict pushover curve parameters", key="run_btn")
+    run = st.button("Calculate pushover curve parameters", key="run_btn")
     #run = st.button("Predict pushover curve parameters", key="run_btn")
 
     if "run_state" not in st.session_state:
@@ -483,9 +483,9 @@ with right:
         axis_end = axis_end_mm_from_NS(ns_base)
 
         scenarios = [
-            ("Input", "blue", "-"),
+            ("Output", "blue", "-"),
             ("Bare frame", "black", "--"),
-            ("Fully Infilled", "green", ":"),
+            ("Fully infilled", "green", ":"),
             ("Soft story", "red", "-."),
         ]
 
@@ -523,7 +523,7 @@ with right:
             ax.plot(xs, ys, linewidth=1.0, color=color, linestyle=ls, label=name)
 
         ax.set_xlabel("Displacement (mm)", fontname=PLOT_FONT_NAME, fontsize=PLOT_AXIS_LABEL_PT)
-        ax.set_ylabel("Base Shear (kN)", fontname=PLOT_FONT_NAME, fontsize=PLOT_AXIS_LABEL_PT)
+        ax.set_ylabel("Base shear (kN)", fontname=PLOT_FONT_NAME, fontsize=PLOT_AXIS_LABEL_PT)
 
         ax.grid(True, alpha=0.3)
         ax.set_xlim(0.0, axis_end)
@@ -553,7 +553,7 @@ with right:
         df_out = pd.DataFrame(scenario_rows)
 
         st.download_button(
-            "Download scenario predictions (CSV)",
+            "Download results (CSV)",
             data=df_out.to_csv(index=False),
             file_name="scenario_predictions.csv",
             mime="text/csv",
